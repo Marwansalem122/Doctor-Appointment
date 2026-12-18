@@ -1,25 +1,11 @@
 import mongoose from "mongoose";
 
 const DoctorSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: [true, "Please add a name"],
-    minlength: [2, "Name must be at least 2 characters"],
-    maxlength: [50, "Name cannot be more than 50 characters"],
-  },
-  email: {
-    type: String,
-    required: [true, "Please add an email"],
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
     unique: true,
-    lowercase: true,
-    trim: true,
-    match: [/^\S+@\S+\.\S+$/, "Please add a valid email"],
-  },
-  password: {
-    type: String,
-    required: [true, "Please add a password"],
-    minlength: 6,
-    select: false,
   },
   image: {
     type: String,
